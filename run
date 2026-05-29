@@ -1,0 +1,13 @@
+#!/bin/bash
+
+set -u
+set -e
+
+docker run -it --rm \
+  --read-only \
+  --tmpfs /tmp:exec,mode=1777 \
+  --tmpfs /root:exec,mode=1777 \
+  -v "$(pwd):/workspace" \
+  -e CBORG_API_KEY=$CBORG_API_KEY \
+  cborg-opencode-workspace \
+  ${@-opencode}

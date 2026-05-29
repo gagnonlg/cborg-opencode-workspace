@@ -1,0 +1,28 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "cborg": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "CBorg API",
+      "options": {
+        "baseURL": "https://api.cborg.lbl.gov",
+        "apiKey": "{env:CBORG_API_KEY}"
+      },
+      "models": {
+        "lbl/gemma-4-thinking": {
+          "id": "lbl/gemma-4-thinking",
+          "name": "lbl/gemma-4-thinking",
+          "reasoning": true,
+          "tool_call": true,
+          "limit": { 
+              "input": 229376,
+              "output": 32768,
+	      "context": 262144
+          }
+        }
+      }
+    }
+  },
+  "model": "lbl/gemma-4-thinking",
+  "plugin": ["superpowers"]
+}
